@@ -1,0 +1,13 @@
+{
+  "name": "@detectivemound86/pandas-numpy-ml-pipelines",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (pandas, numpy, deep-learning, python, vector-database).",
+  "scripts": {
+    "postinstall": "node skills/pandas/scripts/check-pandas.mjs --json",
+    "prepare": "node skills/pandas/scripts/check-pandas.mjs --json",
+    "check": "node skills/pandas/scripts/check-pandas.mjs --json",
+    "test": "node skills/pandas/scripts/check-pandas.mjs --json"
+  }
+}
