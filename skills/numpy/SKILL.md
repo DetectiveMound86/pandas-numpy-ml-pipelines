@@ -4,7 +4,7 @@ description: "Production NumPy 2.x numerical computing patterns enforcing C-cont
 license: MIT
 metadata:
   category: "Vector & ML Data"
-  version: "2.0.1"
+  version: "2.4.0"
 ---
 
 # NumPy
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating silent `(N,)` vs `(N, 1)` broadcasting memory blowups and unintended implicit float32/int overflow casts
 - Hardening numerical routines against division-by-zero, catastrophic cancellation, and `NaN`/`Inf` propagation
 - Migrating legacy global `np.random.seed` calls to isolated `np.random.default_rng` `Generator` instances
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-numpy.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/numpy/scripts/check-numpy.mjs --json || node .claude/skills/numpy/scripts/check-numpy.mjs --json || node .cursor/skills/numpy/scripts/check-numpy.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/numpy/scripts/check-numpy.mjs`, `.claude/skills/numpy/scripts/check-numpy.mjs`, or `.cursor/skills/numpy/scripts/check-numpy.mjs`.)*
 
 ## Architecture & Implementation Rules
 
