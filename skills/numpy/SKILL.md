@@ -16,10 +16,10 @@ Production NumPy 2.x numerical computing patterns enforcing C-contiguous memory 
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-numpy.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/numpy/scripts/check-numpy.mjs --json || node "$HOME/.agents/skills/numpy/scripts/check-numpy.mjs" --json || node "%USERPROFILE%/.agents/skills/numpy/scripts/check-numpy.mjs" --json || node .claude/skills/numpy/scripts/check-numpy.mjs --json || node .cursor/skills/numpy/scripts/check-numpy.mjs --json
+node .agents/skills/numpy/scripts/check-numpy.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/numpy/scripts/check-numpy.mjs`, `.claude/skills/numpy/scripts/check-numpy.mjs`, `.cursor/skills/numpy/scripts/check-numpy.mjs` and global `-g` installs at `~/.agents/skills/numpy/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/numpy/scripts/check-numpy.mjs --json` or `node .cursor/skills/numpy/scripts/check-numpy.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-numpy.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

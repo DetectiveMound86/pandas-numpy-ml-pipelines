@@ -16,10 +16,10 @@ Production PyTorch deep learning engineering covering `bfloat16`/`fp16` mixed pr
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-deep-learning.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --json || node "$HOME/.agents/skills/deep-learning/scripts/check-deep-learning.mjs" --json || node "%USERPROFILE%/.agents/skills/deep-learning/scripts/check-deep-learning.mjs" --json || node .claude/skills/deep-learning/scripts/check-deep-learning.mjs --json || node .cursor/skills/deep-learning/scripts/check-deep-learning.mjs --json
+node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/deep-learning/scripts/check-deep-learning.mjs`, `.claude/skills/deep-learning/scripts/check-deep-learning.mjs`, `.cursor/skills/deep-learning/scripts/check-deep-learning.mjs` and global `-g` installs at `~/.agents/skills/deep-learning/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/deep-learning/scripts/check-deep-learning.mjs --json` or `node .cursor/skills/deep-learning/scripts/check-deep-learning.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-deep-learning.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
