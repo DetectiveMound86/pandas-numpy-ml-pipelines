@@ -11,6 +11,16 @@ metadata:
 
 Production PyTorch deep learning engineering covering `bfloat16`/`fp16` mixed precision, `AdamW` no-decay parameter splitting, unscaled gradient clipping, non-finite loss guards, and atomic checkpointing.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-deep-learning.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --json || node "$HOME/.agents/skills/deep-learning/scripts/check-deep-learning.mjs" --json || node "%USERPROFILE%/.agents/skills/deep-learning/scripts/check-deep-learning.mjs" --json || node .claude/skills/deep-learning/scripts/check-deep-learning.mjs --json || node .cursor/skills/deep-learning/scripts/check-deep-learning.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/deep-learning/scripts/check-deep-learning.mjs`, `.claude/skills/deep-learning/scripts/check-deep-learning.mjs`, `.cursor/skills/deep-learning/scripts/check-deep-learning.mjs` and global `-g` installs at `~/.agents/skills/deep-learning/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Implementing cosine learning-rate schedules with linear warmup and `optimizer.zero_grad(set_to_none=True)`
 - Writing crash-safe atomic checkpoints (`tmp -> replace`) capturing model, optimizer, scaler, step, and RNG states
 - Eliminating validation data leakage and eval-mode bugs (`model.train(False)`, `torch.inference_mode()`, deterministic seeding)
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-deep-learning.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --json || node .claude/skills/deep-learning/scripts/check-deep-learning.mjs --json || node .cursor/skills/deep-learning/scripts/check-deep-learning.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/deep-learning/scripts/check-deep-learning.mjs`, `.claude/skills/deep-learning/scripts/check-deep-learning.mjs`, or `.cursor/skills/deep-learning/scripts/check-deep-learning.mjs`.)*
 
 ## Architecture & Implementation Rules
 
