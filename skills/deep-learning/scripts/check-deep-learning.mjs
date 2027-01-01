@@ -4,6 +4,7 @@
 // Repository Baseline Suite: DetectiveMound86/pandas-numpy-ml-pipelines (edition 2ff88170bdc4)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "deep-learning";
 const SKILL_TITLE = "Deep Learning";

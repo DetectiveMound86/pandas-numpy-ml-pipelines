@@ -4,6 +4,7 @@
 // Repository Baseline Suite: DetectiveMound86/pandas-numpy-ml-pipelines (edition 2c8a64a2cf8f)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "pandas";
 const SKILL_TITLE = "Pandas";

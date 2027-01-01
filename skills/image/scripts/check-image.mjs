@@ -4,6 +4,7 @@
 // Repository Baseline Suite: DetectiveMound86/pandas-numpy-ml-pipelines (edition 9e20b58603ab)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "image";
 const SKILL_TITLE = "Image";
