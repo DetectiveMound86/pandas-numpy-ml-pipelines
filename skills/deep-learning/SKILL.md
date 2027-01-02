@@ -1,6 +1,6 @@
 ---
 name: deep-learning
-description: "Production PyTorch deep learning engineering covering `bfloat16`/`fp16` mixed precision, `AdamW` no-decay parameter splitting, unscaled gradient clipping, non-finite loss guards, and atomic checkpointing."
+description: "Production PyTorch deep learning engineering covering `bfloat16`/`fp16` mixed precision, `AdamW` no-decay parameter splitting, unscaled gradient clipping, non-finite loss guards, and atomic checkpointing (run `node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Vector And ML Data"

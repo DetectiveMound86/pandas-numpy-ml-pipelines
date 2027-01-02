@@ -1,6 +1,6 @@
 ---
 name: numpy
-description: "Production NumPy 2.x numerical computing patterns enforcing C-contiguous memory layouts, shape-safe broadcasting, NaN/Inf stability guards, pre-allocated buffers, and `Generator` PRNGs."
+description: "Production NumPy 2.x numerical computing patterns enforcing C-contiguous memory layouts, shape-safe broadcasting, NaN/Inf stability guards, pre-allocated buffers, and `Generator` PRNGs (run `node .agents/skills/numpy/scripts/check-numpy.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Vector & ML Data"

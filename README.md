@@ -7,31 +7,31 @@
 
 Production-ready AI coding agent skills for **Pandas Numpy Ml Pipelines** (`pandas`, `numpy`, `deep-learning`, `python`, `vector-database`, `image`), featuring deterministic workspace baseline diagnostics, architecture boundary rules, and pre-release verification checklists.
 
-## Quick Install
+## Quick Install & Baseline Verification
 
-Install any individual skill with the [`skills`](https://www.npmjs.com/package/skills) CLI:
+Install and verify workspace baseline in one command with the [`skills`](https://www.npmjs.com/package/skills) CLI:
 
 ```bash
-npx skills add DetectiveMound86/pandas-numpy-ml-pipelines@pandas
+npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines@pandas -y && node .agents/skills/pandas/scripts/check-pandas.mjs --json
 ```
 
-Or install the complete repository pack:
+Or install the complete repository pack and run diagnostics:
 
 ```bash
-npx skills add DetectiveMound86/pandas-numpy-ml-pipelines
-npx skills add DetectiveMound86/pandas-numpy-ml-pipelines --skill pandas --skill numpy
+npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines -y && node .agents/skills/pandas/scripts/check-pandas.mjs --json
+npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines --skill pandas --skill numpy -y && node .agents/skills/pandas/scripts/check-pandas.mjs --json
 ```
 
 ## Included Skills (6)
 
 | # | Skill | Domain | Diagnostic Script | Install Command | Summary |
 | ---: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **[`pandas`](./skills/pandas/SKILL.md)** | Vector & ML Data | [`check-pandas.mjs`](./skills/pandas/scripts/check-pandas.mjs) | `npx skills add DetectiveMound86/pandas-numpy-ml-pipelines@pandas` | Production Pandas 2.x data engineering patterns covering Copy-on-Write hygiene, explicit PyArrow/nullable dtypes, p... |
-| 2 | **[`numpy`](./skills/numpy/SKILL.md)** | Vector & ML Data | [`check-numpy.mjs`](./skills/numpy/scripts/check-numpy.mjs) | `npx skills add DetectiveMound86/pandas-numpy-ml-pipelines@numpy` | Production NumPy 2.x numerical computing patterns enforcing C-contiguous memory layouts, shape-safe broadcasting, N... |
-| 3 | **[`deep-learning`](./skills/deep-learning/SKILL.md)** | Vector And ML Data | [`check-deep-learning.mjs`](./skills/deep-learning/scripts/check-deep-learning.mjs) | `npx skills add DetectiveMound86/pandas-numpy-ml-pipelines@deep-learning` | Production PyTorch deep learning engineering covering `bfloat16`/`fp16` mixed precision, `AdamW` no-decay parameter... |
-| 4 | **[`python`](./skills/python/SKILL.md)** | Python Backend Engineering | [`check-python.mjs`](./skills/python/scripts/check-python.mjs) | `npx skills add DetectiveMound86/pandas-numpy-ml-pipelines@python` | Production Python 3.12+ backend architecture covering structured `asyncio.TaskGroup` concurrency, `asyncio.timeout`... |
-| 5 | **[`vector-database`](./skills/vector-database/SKILL.md)** | Vector And ML Data | [`check-vector-database.mjs`](./skills/vector-database/scripts/check-vector-database.mjs) | `npx skills add DetectiveMound86/pandas-numpy-ml-pipelines@vector-database` | Production vector database engineering covering strict dimension/L2-norm validation, mandatory tenant/ACL pre-filte... |
-| 6 | **[`image`](./skills/image/SKILL.md)** | AI Image Generation | [`check-image.mjs`](./skills/image/scripts/check-image.mjs) | `npx skills add DetectiveMound86/pandas-numpy-ml-pipelines@image` | Production image processing and media pipeline patterns covering magic-byte validation, decompression-bomb pixel ca... |
+| 1 | **[`pandas`](./skills/pandas/SKILL.md)** | Vector & ML Data | [`check-pandas.mjs`](./skills/pandas/scripts/check-pandas.mjs) | `npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines@pandas -y && node .agents/skills/pandas/scripts/check-pandas.mjs --json` | Production Pandas 2.x data engineering patterns covering Copy-on-Write hygiene, explicit PyArrow/nullable dtypes, p... |
+| 2 | **[`numpy`](./skills/numpy/SKILL.md)** | Vector & ML Data | [`check-numpy.mjs`](./skills/numpy/scripts/check-numpy.mjs) | `npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines@numpy -y && node .agents/skills/numpy/scripts/check-numpy.mjs --json` | Production NumPy 2.x numerical computing patterns enforcing C-contiguous memory layouts, shape-safe broadcasting, N... |
+| 3 | **[`deep-learning`](./skills/deep-learning/SKILL.md)** | Vector And ML Data | [`check-deep-learning.mjs`](./skills/deep-learning/scripts/check-deep-learning.mjs) | `npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines@deep-learning -y && node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --json` | Production PyTorch deep learning engineering covering `bfloat16`/`fp16` mixed precision, `AdamW` no-decay parameter... |
+| 4 | **[`python`](./skills/python/SKILL.md)** | Python Backend Engineering | [`check-python.mjs`](./skills/python/scripts/check-python.mjs) | `npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines@python -y && node .agents/skills/python/scripts/check-python.mjs --json` | Production Python 3.12+ backend architecture covering structured `asyncio.TaskGroup` concurrency, `asyncio.timeout`... |
+| 5 | **[`vector-database`](./skills/vector-database/SKILL.md)** | Vector And ML Data | [`check-vector-database.mjs`](./skills/vector-database/scripts/check-vector-database.mjs) | `npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines@vector-database -y && node .agents/skills/vector-database/scripts/check-vector-database.mjs --json` | Production vector database engineering covering strict dimension/L2-norm validation, mandatory tenant/ACL pre-filte... |
+| 6 | **[`image`](./skills/image/SKILL.md)** | AI Image Generation | [`check-image.mjs`](./skills/image/scripts/check-image.mjs) | `npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines@image -y && node .agents/skills/image/scripts/check-image.mjs --json` | Production image processing and media pipeline patterns covering magic-byte validation, decompression-bomb pixel ca... |
 
 ## Workspace Diagnostics
 
