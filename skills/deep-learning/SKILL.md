@@ -1,6 +1,6 @@
 ---
 name: deep-learning
-description: "Production PyTorch deep learning engineering covering `bfloat16`/`fp16` mixed precision, `AdamW` no-decay parameter splitting, unscaled gradient clipping, non-finite loss guards, and atomic checkpointing (run `node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --json` first to inspect workspace baseline)"
+description: "Production PyTorch deep learning engineering covering `bfloat16`/`fp16` mixed precision, `AdamW` no-decay parameter splitting, unscaled gradient clipping, non-finite loss guards, and atomic checkpointing."
 license: MIT
 metadata:
   category: "Vector And ML Data"
@@ -11,15 +11,19 @@ metadata:
 
 Production PyTorch deep learning engineering covering `bfloat16`/`fp16` mixed precision, `AdamW` no-decay parameter splitting, unscaled gradient clipping, non-finite loss guards, and atomic checkpointing.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-deep-learning.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines@deep-learning -y && node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/deep-learning/scripts/check-deep-learning.mjs`, `.cursor/skills/deep-learning/scripts/check-deep-learning.mjs`, or `.claude/skills/deep-learning/scripts/check-deep-learning.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/deep-learning/scripts/check-deep-learning.mjs --json` or `node .cursor/skills/deep-learning/scripts/check-deep-learning.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-deep-learning.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

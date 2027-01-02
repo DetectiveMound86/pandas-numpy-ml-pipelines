@@ -1,6 +1,6 @@
 ---
 name: numpy
-description: "Production NumPy 2.x numerical computing patterns enforcing C-contiguous memory layouts, shape-safe broadcasting, NaN/Inf stability guards, pre-allocated buffers, and `Generator` PRNGs (run `node .agents/skills/numpy/scripts/check-numpy.mjs --json` first to inspect workspace baseline)"
+description: "Production NumPy 2.x numerical computing patterns enforcing C-contiguous memory layouts, shape-safe broadcasting, NaN/Inf stability guards, pre-allocated buffers, and `Generator` PRNGs."
 license: MIT
 metadata:
   category: "Vector & ML Data"
@@ -11,15 +11,19 @@ metadata:
 
 Production NumPy 2.x numerical computing patterns enforcing C-contiguous memory layouts, shape-safe broadcasting, NaN/Inf stability guards, pre-allocated buffers, and `Generator` PRNGs.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-numpy.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines@numpy -y && node .agents/skills/numpy/scripts/check-numpy.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/numpy/scripts/check-numpy.mjs`, `.cursor/skills/numpy/scripts/check-numpy.mjs`, or `.claude/skills/numpy/scripts/check-numpy.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/numpy/scripts/check-numpy.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/numpy/scripts/check-numpy.mjs --json` or `node .cursor/skills/numpy/scripts/check-numpy.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-numpy.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
