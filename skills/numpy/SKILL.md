@@ -119,27 +119,27 @@ def sample_unit_vectors(count: int, dim: int, *, seed: int) -> Float64Matrix:
 
 ## NumPy Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing NumPy modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, `uv.lock`, target `*.py` files, and NumPy architectural gates (`contiguousFloat64AndFiniteGuards`, `preallocatedOutBuffersAndTiledMatmul`, `isolatedDefaultRngSeeding`, `noLegacyRandomSeedOrDeprecatedAliasesHygiene`) before modifying files:
+When implementing, refactoring, or auditing NumPy modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, `uv.lock`, target `*.py` files, and NumPy architectural gates (`contiguousFloat64AndFiniteGuards`, `preallocatedOutBuffersAndTiledMatmul`, `isolatedDefaultRngSeeding`, `noLegacyRandomSeedOrDeprecatedAliasesHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/numpy/scripts/check-numpy.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/numpy` or `.claude/skills/numpy`, run the corresponding `scripts/check-numpy.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/numpy`, `.claude/skills/numpy`, `.windsurf/skills/numpy`, or `skills/numpy`, replace `.agents/skills/numpy` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`numpy2PyprojectReady`, `targetFilesFound`, `contiguousFloat64AndFiniteGuards`, `preallocatedOutBuffersAndTiledMatmul`, `isolatedDefaultRngSeeding`, `noLegacyRandomSeedOrDeprecatedAliasesHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`numpy2PyprojectReady`, `targetFilesFound`, `contiguousFloat64AndFiniteGuards`, `preallocatedOutBuffersAndTiledMatmul`, `isolatedDefaultRngSeeding`, `noLegacyRandomSeedOrDeprecatedAliasesHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `numpy2PyprojectReady`, `targetFilesFound`, `contiguousFloat64AndFiniteGuards`, `preallocatedOutBuffersAndTiledMatmul`, `isolatedDefaultRngSeeding`, or `noLegacyRandomSeedOrDeprecatedAliasesHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved NumPy manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect array shapes, dtype promotion rules, contiguity flags, and BLAS tiling budgets before editing numerical kernels. Run `node .agents/skills/numpy/scripts/check-numpy.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/numpy/scripts/check-numpy.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect array shapes, dtype promotion rules, contiguity flags, and BLAS tiling budgets before editing numerical kernels.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/numpy/scripts/check-numpy.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/numpy/scripts/check-numpy.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
