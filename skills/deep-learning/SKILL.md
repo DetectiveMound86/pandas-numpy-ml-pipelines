@@ -1,6 +1,6 @@
 ---
 name: deep-learning
-description: "Production PyTorch deep learning engineering covering `bfloat16`/`fp16` mixed precision, `AdamW` no-decay parameter splitting, unscaled gradient clipping, non-finite loss guards, and atomic checkpointing."
+description: "Production PyTorch deep learning engineering covering `bfloat16`/`fp16` mixed precision, `AdamW` no-decay parameter splitting, unscaled gradient clipping, non-finite loss guards, and atomic checkpointing. Includes bundled read-only workspace baseline inspector (`node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --json`)."
 license: MIT
 metadata:
   category: "Vector And ML Data"
@@ -11,7 +11,7 @@ metadata:
 
 Production PyTorch deep learning engineering covering `bfloat16`/`fp16` mixed precision, `AdamW` no-decay parameter splitting, unscaled gradient clipping, non-finite loss guards, and atomic checkpointing.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines@deep-learning -y && node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/deep-learning/scripts/check-deep-learning.mjs`, `.cursor/skills/deep-learning/scripts/check-deep-learning.mjs`, or `.claude/skills/deep-learning/scripts/check-deep-learning.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --json` (or `node .cursor/skills/deep-learning/scripts/check-deep-learning.mjs --json` / `node .claude/skills/deep-learning/scripts/check-deep-learning.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/deep-learning/scripts/check-deep-learning.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
