@@ -4,7 +4,7 @@ description: "Production NumPy 2.x numerical computing patterns enforcing C-cont
 license: MIT
 metadata:
   category: "Vector & ML Data"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # NumPy

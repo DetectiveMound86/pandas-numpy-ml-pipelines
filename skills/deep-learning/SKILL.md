@@ -4,7 +4,7 @@ description: "Production PyTorch deep learning engineering covering `bfloat16`/`
 license: MIT
 metadata:
   category: "Vector And ML Data"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Deep Learning
