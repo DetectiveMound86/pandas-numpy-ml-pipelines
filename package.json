@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (pandas, numpy, deep-learning, python, vector-database).",
+  "description": "Production AI coding agent skills and workspace verification rules (deep-learning, image, numpy, pandas, python).",
   "scripts": {
-    "check": "node skills/pandas/scripts/check-pandas.mjs --json",
-    "check:strict": "node skills/pandas/scripts/check-pandas.mjs --strict",
-    "test": "node skills/pandas/scripts/check-pandas.mjs --json"
+    "postinstall": "node skills/deep-learning/scripts/check-deep-learning.mjs --json",
+    "prepare": "node skills/deep-learning/scripts/check-deep-learning.mjs --json",
+    "check": "node skills/deep-learning/scripts/check-deep-learning.mjs --json",
+    "check:strict": "node skills/deep-learning/scripts/check-deep-learning.mjs --strict",
+    "test": "node skills/deep-learning/scripts/check-deep-learning.mjs --json"
   }
 }

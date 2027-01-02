@@ -4,22 +4,22 @@ description: "Production NumPy 2.x numerical computing patterns enforcing C-cont
 license: MIT
 metadata:
   category: "Vector & ML Data"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # NumPy
 
 Production NumPy 2.x numerical computing patterns enforcing C-contiguous memory layouts, shape-safe broadcasting, NaN/Inf stability guards, pre-allocated buffers, and `Generator` PRNGs.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-numpy.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines@numpy -y && node .agents/skills/numpy/scripts/check-numpy.mjs --json
+node .agents/skills/numpy/scripts/check-numpy.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/numpy/scripts/check-numpy.mjs --json` (or `node .cursor/skills/numpy/scripts/check-numpy.mjs --json` / `node .claude/skills/numpy/scripts/check-numpy.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/numpy/scripts/check-numpy.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/numpy`, `~/.claude/skills/numpy`, `.cursor/skills/numpy/scripts/check-numpy.mjs`, or `.claude/skills/numpy/scripts/check-numpy.mjs`, execute `node "<skill-folder-path>/scripts/check-numpy.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/numpy/scripts/check-numpy.mjs --strict` to verify all baseline gates pass before finalizing.
 

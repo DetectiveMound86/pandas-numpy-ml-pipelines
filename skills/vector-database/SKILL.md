@@ -4,22 +4,22 @@ description: "Production vector database engineering covering strict dimension/L
 license: MIT
 metadata:
   category: "Vector And ML Data"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Vector Database
 
 Production vector database engineering covering strict dimension/L2-norm validation, mandatory tenant/ACL pre-filtering, HNSW `ef_search` recall tuning, and deterministic Reciprocal Rank Fusion (RRF) hybrid search.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-vector-database.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add DetectiveMound86/pandas-numpy-ml-pipelines@vector-database -y && node .agents/skills/vector-database/scripts/check-vector-database.mjs --json
+node .agents/skills/vector-database/scripts/check-vector-database.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/vector-database/scripts/check-vector-database.mjs --json` (or `node .cursor/skills/vector-database/scripts/check-vector-database.mjs --json` / `node .claude/skills/vector-database/scripts/check-vector-database.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/vector-database/scripts/check-vector-database.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/vector-database`, `~/.claude/skills/vector-database`, `.cursor/skills/vector-database/scripts/check-vector-database.mjs`, or `.claude/skills/vector-database/scripts/check-vector-database.mjs`, execute `node "<skill-folder-path>/scripts/check-vector-database.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/vector-database/scripts/check-vector-database.mjs --strict` to verify all baseline gates pass before finalizing.
 

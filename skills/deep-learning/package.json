@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-deep-learning.mjs --json",
+    "prepare": "node scripts/check-deep-learning.mjs --json",
     "check": "node scripts/check-deep-learning.mjs --json",
     "check:strict": "node scripts/check-deep-learning.mjs --strict",
-    "check:schema": "node scripts/check-deep-learning.mjs --schema"
+    "check:schema": "node scripts/check-deep-learning.mjs --schema",
+    "test": "node scripts/check-deep-learning.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"

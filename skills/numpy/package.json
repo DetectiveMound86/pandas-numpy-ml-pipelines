@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-numpy.mjs --json",
+    "prepare": "node scripts/check-numpy.mjs --json",
     "check": "node scripts/check-numpy.mjs --json",
     "check:strict": "node scripts/check-numpy.mjs --strict",
-    "check:schema": "node scripts/check-numpy.mjs --schema"
+    "check:schema": "node scripts/check-numpy.mjs --schema",
+    "test": "node scripts/check-numpy.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"
